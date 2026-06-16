@@ -1,0 +1,8 @@
+### Variables
+@host = http://localhost:8000
+
+### Listar items (endpoint de ejemplo)
+# Referencia de estilo. El candidato añadirá aquí sus propias peticiones
+# para el dominio de la prueba (salas y reservas).
+GET {{host}}/api/items
+Accept: application/json
