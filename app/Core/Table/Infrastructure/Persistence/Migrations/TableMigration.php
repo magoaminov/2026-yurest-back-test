@@ -6,23 +6,19 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
-        Schema::create('items', function (Blueprint $table) {
-            $table->id();
+        Schema::create('tables', function (Blueprint $table) {
+            $table->uuid('uuid');
             $table->string('name');
-            $table->timestamps();
+            $table->integer('capacity');
+            $table->string('location');
+            $table->boolean('active')->default(true);
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
-        Schema::dropIfExists('items');
+        Schema::dropIfExists('tables');
     }
 };

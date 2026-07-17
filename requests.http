@@ -1,8 +1,21 @@
 ### Variables
 @host = http://localhost:8000
+@contentType = application/json
 
 ### Listar items (endpoint de ejemplo)
 # Referencia de estilo. El candidato añadirá aquí sus propias peticiones
 # para el dominio de la prueba (salas y reservas).
-GET {{host}}/api/items
-Accept: application/json
+
+
+### Crear una nueva Mesa
+# Envía los datos requeridos por el TableRequestDto. El ID se genera aleatoriamente en el servidor.
+POST {{host}}/api/tables/create
+Content-Type: {{contentType}}
+Accept: {{contentType}}
+
+{
+    "name": "Mesa Terraza 4",
+    "capacity": 4,
+    "location": "terrace",
+    "active": true
+}
